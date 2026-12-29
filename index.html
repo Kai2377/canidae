@@ -44,13 +44,9 @@ body {
 
 section, header {
     background: #171B29;
-
     border: 1px solid #737C98;
-
-    border-radius: 12px;
-
+    border-radius: 2px;
     padding: 25px;
-
     margin-bottom: 25px;
 }
 
@@ -108,7 +104,13 @@ header h1 {
     align-items: start;
 }
 
-
+.welcome-decor {
+    display: block;
+    width: 80%;
+    max-width: 300px;
+    height: auto;
+    margin: 25px auto 0;
+}
 /* ===== BUTTONS ===== */
 
 button {
@@ -118,7 +120,7 @@ button {
 
     border: 1px solid #737C98;
 
-    border-radius: 8px;
+    border-radius: 2px;
 
     padding: 10px 15px;
 
@@ -149,19 +151,26 @@ a:hover {
 
 /* ===== NAVIGATION ===== */
 
-#navigation {
-    text-align: center;
+.character-link {
+    margin-top: 25px;
+    font-size: 14px;
+    text-align: right;
 }
 
-#navigation a {
-    display: block;
-    padding: 8px;
+.character-link a {
+    color: #B8C4E0;
+}
+
+.character-link a:hover {
+    color: white;
 }
 
 
 /* ===== RANDOM THOUGHTS ===== */
 
 #thoughts {
+ max-width: 350px;
+    margin-left: 30px;
     text-align: center;
 }
 
@@ -175,6 +184,8 @@ a:hover {
 /* ===== CLICKER ===== */
 
 #buddy {
+ max-width: 300px;
+    margin-left: auto;
     text-align: center;
 }
 
@@ -215,10 +226,11 @@ a:hover {
     background: #171B29;
 
     border: 2px solid #737C98;
+    border-radius: 2px;
 
-    border-radius: 12px;
+    padding: 0;
 
-    padding: 10px;
+    overflow: hidden;
 
     z-index: 9999;
 
@@ -240,293 +252,3 @@ a:hover {
     height: 450px;
     border: none;
 }
-
-
-/* ===== SMALL SCREENS ===== */
-
-@media (max-width: 700px) {
-
-    .top-row,
-    .bottom-row {
-        grid-template-columns: 1fr;
-    }
-
-    #about {
-        margin-top: 0;
-    }
-
-    header h1 {
-        font-size: 36px;
-    }
-
-    #music-player {
-        width: min(300px, calc(100vw - 40px));
-    }
-}
-
-</style>
-</head>
-
-
-<body>
-
-<div id="wrapper">
-
-    <!-- ===== WELCOME ===== -->
-
-    <div class="top-row">
-
-        <header>
-
-            <h1>𓏵 canidae  ‿ </h1>
-
-            <p>
-                yo ‼️hi
-            </p>
-
-            <p class="subtitle">
-                the world is cruel, therefore i wont be.
-            </p>
-
-        </header>
-
-
-        <!-- ===== ABOUT ME ===== -->
-
-        <section id="about">
-
-            <h2>✧ about me</h2>
-
-            <p>
-                hello! welcome to my website.
-            </p>
-
-            <p>
-                this is where i keep my creations,
-                interests, and random thoughts.
-            </p>
-
-            <p>
-                feel free to look around. ☾
-            </p>
-
-        </section>
-
-    </div>
-
-
-    <!-- ===== NAVIGATION ===== -->
-
-    <section id="navigation">
-
-        <h2>☾ explore</h2>
-
-        <a href="index.html">✧ home</a>
-
-        <a href="characters.html">☆ characters</a>
-
-        <a href="gallery.html">☾ gallery</a>
-
-        <a href="projects.html">✧ projects</a>
-
-    </section>
-
-
-    <div class="bottom-row">
-
-        <!-- ===== RANDOM THOUGHTS ===== -->
-
-        <section id="thoughts">
-
-            <h2>yap ૮꒰๑ˊᜊˋ๑꒱ა</h2>
-
-            <p id="thought-box">
-                hello there...👀
-            </p>
-
-            <button onclick="newThought()">
-                im intrigued
-            </button>
-
-        </section>
-
-
-        <!-- ===== CLICKER ===== -->
-
-        <section id="buddy">
-
-            <h2>☆ little visitor</h2>
-
-            <img
-                id="buddy-img"
-                src="https://i.postimg.cc/8C7X63R8/yellow_6.png"
-                alt="Clickable mascot"
-                onclick="petBuddy()"
-                tabindex="0"
-                role="button"
-                onkeydown="if(event.key === 'Enter' || event.key === ' '){event.preventDefault();petBuddy();}"
-            >
-
-            <p>
-                clicks: <span id="points">0</span>
-            </p>
-
-            <p id="buddy-message">
-                click me! ✧
-            </p>
-
-        </section>
-
-    </div>
-
-</div>
-
-
-<!-- ===== FLOATING MUSIC PLAYER ===== -->
-
-<div id="music-player">
-
-    <div id="music-handle">
-    </div>
-
-    <iframe
-        title="SoundCloud playlist"
-        scrolling="no"
-        allow="autoplay; encrypted-media"
-        src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2317089609&color=%23000000&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true">
-    </iframe>
-
-</div>
-
-
-<script>
-
-/* ===== CLICKER ===== */
-
-let points = 0;
-
-function petBuddy() {
-
-    points++;
-
-    document.getElementById("points").textContent = points;
-
-    let message = "click me! ✧";
-
-    if (points >= 10) {
-        message = "hi there";
-    }
-
-    if (points >= 25) {
-        message = "dont hurt youself getting clicker happy";
-    }
-
-    if (points >= 50) {
-        message = "have you looked outside today?";
-    }
-
-    if (points >= 100) {
-        message = "woah...";
-    }
-
-    if (points >= 200) {
-        message = "this is the last scripted message";
-    }
-    
-    if (points >= 201) {
-    	message = "most people wouldve read that last message and stopped btw..";
-    }
-    
-    if (points >= 210) {
-		message = "...";
-    }
-
-    document.getElementById("buddy-message").textContent = message;
-}
-
-
-/* ===== RANDOM THOUGHTS ===== */
-
-const thoughts = [
-
-    "research shows thinking of someone you love lessen pain",
-
-    "what if sharks adapted to swim backwards",
-
-    "i learned to code from facebook group samples",
-
-    "music is my heart",
-
-    "there's something comforting about the night",
-
-    "꜀(ᐡ𓈒. .𓈒 ᐡ꜀ )੭",
-    
-    "history is quite interesting if you look at it from a specific standpoint.",
-    
-    "i hope u like my thoughts",
-    
-    "do you ever question what youd be like if you didnt meet certain people?",
-
-];
-
-function newThought() {
-
-    const random = Math.floor(Math.random() * thoughts.length);
-
-    document.getElementById("thought-box").textContent =
-        thoughts[random];
-
-}
-
-
-/* ===== DRAGGABLE MUSIC PLAYER ===== */
-
-const player = document.getElementById("music-player");
-const handle = document.getElementById("music-handle");
-
-let dragging = false;
-let offsetX = 0;
-let offsetY = 0;
-
-handle.addEventListener("pointerdown", (e) => {
-
-    dragging = true;
-
-    const rect = player.getBoundingClientRect();
-
-    offsetX = e.clientX - rect.left;
-    offsetY = e.clientY - rect.top;
-
-    handle.setPointerCapture(e.pointerId);
-    handle.style.cursor = "grabbing";
-});
-
-handle.addEventListener("pointermove", (e) => {
-
-    if (!dragging) return;
-
-    const maxX = Math.max(0, window.innerWidth - player.offsetWidth);
-    const maxY = Math.max(0, window.innerHeight - player.offsetHeight);
-
-    const x = Math.max(0, Math.min(e.clientX - offsetX, maxX));
-    const y = Math.max(0, Math.min(e.clientY - offsetY, maxY));
-
-    player.style.left = x + "px";
-    player.style.top = y + "px";
-
-    player.style.right = "auto";
-    player.style.bottom = "auto";
-});
-
-function stopDragging() {
-    dragging = false;
-    handle.style.cursor = "grab";
-}
-
-handle.addEventListener("pointerup", stopDragging);
-handle.addEventListener("pointercancel", stopDragging);
-
-</script>
-
-</body>
-</html>
