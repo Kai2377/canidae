@@ -1,103 +1,190 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>canidae</title>
-    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Website font -->
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
 
 <style>
+
+/* ===== MAIN WEBSITE ===== */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: 'Comic Neue', 'Comic Sans MS', cursive;
-    background-color: #ffeef8;
-    background-image: radial-gradient(#ffffff 10%, transparent 11%);
+    font-family: 'Fraunces', Georgia, serif;
+
+    background-color: #0B0E19;
+
+    background-image:
+        radial-gradient(#ffffff55 1px, transparent 1px);
+
     background-size: 40px 40px;
-    color: #333;
-    margin: 20px;
+
+    color: #E8EAF2;
+
+    margin: 0;
+    padding: 25px;
 }
 
 #wrapper {
-    max-width: 700px;
+    max-width: 950px;
     margin: 0 auto;
 }
 
-section {
-    background: #fff;
-    padding: 20px;
-    margin-bottom: 40px;
-    border-radius: 15px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+/* ===== GENERAL BOXES ===== */
+
+section, header {
+    background: #171B29;
+
+    border: 1px solid #737C98;
+
+    border-radius: 12px;
+
+    padding: 25px;
+
+    margin-bottom: 25px;
 }
 
+h1, h2 {
+    font-weight: 500;
+}
+
+h2 {
+    font-size: 22px;
+}
+
+p {
+    line-height: 1.7;
+}
+
+
+/* ===== HEADER ===== */
+
+header {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    font-size: 48px;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #A1A8BC;
+    font-size: 14px;
+    font-style: italic;
+}
+
+
+/* ===== HOMEPAGE LAYOUT ===== */
+
+.top-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+#about {
+    margin-top: 35px;
+    border-style: dashed;
+}
+
+.bottom-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+
+/* ===== BUTTONS ===== */
+
 button {
-    background: #ffc9f0;
-    border: 2px solid #faa5ca;
+    background: #252B40;
+
+    color: #E8EAF2;
+
+    border: 1px solid #737C98;
+
+    border-radius: 8px;
+
     padding: 10px 15px;
-    border-radius: 15px;
-    font-family: 'Comic Neue', 'Comic Sans MS', cursive;
-    font-size: 16px;
+
+    font-family: 'Fraunces', Georgia, serif;
+
     cursor: pointer;
+
     transition: 0.2s;
 }
 
 button:hover {
-    background: #ffb3e6;
+    background: #3B4562;
 }
 
-#music-player {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    width: 300px;
-    height: 450px; /* must stay this height */
-    background: #ffe6f7;
-    border: 3px solid #ffb3e6;
-    border-radius: 20px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-    padding: 10px;
-    cursor: grab;
-    z-index: 9999;
+
+/* ===== LINKS ===== */
+
+a {
+    color: #C9D2EB;
+    text-decoration: none;
 }
 
-header {
-    background: #fff;
-    border-radius: 25px;
-    padding: 25px;
-    border: 4px solid #ffb3e6;
+a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+
+/* ===== NAVIGATION ===== */
+
+#navigation {
     text-align: center;
 }
 
-iframe {
+#navigation a {
     display: block;
-    margin: 0 auto;
+    padding: 8px;
 }
 
-/* Progress bar */
-#progress-container {
-    width: 100%;
-    height: 40px;
-    background: #ffd6ec;
-    border-radius: 50px;
-    overflow: hidden;
-    margin: 15px 0;
-    border: 2px solid #f75299;
+
+/* ===== RANDOM THOUGHTS ===== */
+
+#thoughts {
+    text-align: center;
 }
 
-#progress-bar {
-    height: 100%;
-    width: 50%;
-    background: #ff8fd6;
-    transition: width 0.3s;
+#thought-box {
+    color: #C9D2EB;
+    font-style: italic;
+    min-height: 60px;
 }
-.decor {
-    display: block;
-    margin: 10px auto;
-    width: 520px;
+
+
+/* ===== CLICKER ===== */
+
+#buddy {
+    text-align: center;
 }
 
 #buddy-img {
-    width: 160px;
+    width: 150px;
+    max-width: 100%;
+
     cursor: pointer;
-    transition: transform 0.1s;
+
+    transition: transform 0.15s;
 }
 
 #buddy-img:hover {
@@ -105,258 +192,341 @@ iframe {
 }
 
 #buddy-img:active {
-    transform: scale(0.95);
-}
-.top-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    align-items: stretch;
+    transform: scale(0.93);
 }
 
-.top-row > * {
-    flex: 1;
-}
-#timer-section {
-    margin-bottom: 0;
+#buddy-message {
+    color: #A1A8BC;
+    font-style: italic;
 }
 
-.top-row header,
-.top-row #timer-section {
-    width: 50%;
+
+/* ===== FLOATING MUSIC PLAYER ===== */
+
+#music-player {
+    position: fixed;
+
+    bottom: 20px;
+    right: 20px;
+
+    width: 300px;
+    height: 450px;
+
+    background: #171B29;
+
+    border: 2px solid #737C98;
+
+    border-radius: 12px;
+
+    padding: 10px;
+
+    z-index: 9999;
+
+    box-shadow: 0 5px 20px #00000055;
 }
-.game-layout {
-    display: flex;
-    gap: 25px;
-    align-items: center;
-    justify-content: space-between;
-}
-#buddy {
-    width: 180px;
+
+#music-handle {
     text-align: center;
+    padding: 5px;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    color: #E8EAF2;
 }
 
-#timer-section {
-    text-align: center;
+#music-player iframe {
+    display: block;
+    width: 100%;
+    height: 450px;
+    border: none;
 }
-#game {
-    background: #fff;
-    border: 4px solid #ffb3e6;
-    border-radius: 25px;
-    padding: 20px;
-    box-shadow: 0 2px 6px rgba(255, 182, 216, 0.4);
-    text-align: center;
 
-    position: relative;
+
+/* ===== SMALL SCREENS ===== */
+
+@media (max-width: 700px) {
+
+    .top-row,
+    .bottom-row {
+        grid-template-columns: 1fr;
+    }
+
+    #about {
+        margin-top: 0;
+    }
+
+    header h1 {
+        font-size: 36px;
+    }
+
+    #music-player {
+        width: min(300px, calc(100vw - 40px));
+    }
 }
-.corner-decor {
-    position: absolute;
 
-    bottom: -30px;
-    right: -30px;
-
-    width: 120px;
-
-    z-index: 10;
-}
 </style>
 </head>
 
+
 <body>
+
 <div id="wrapper">
 
+    <!-- ===== WELCOME ===== -->
+
     <div class="top-row">
-    
 
-    <header>
-        <h1>canidae</h1>
-        <p>play and learn! ❤️</p>
-    </header>
+        <header>
 
-    <section id="timer-section">
-        <h2>pomodoro timer 🍰</h2>
+            <h1>𓏵 canidae  ‿ </h1>
 
-        <div id="progress-container">
-            <div id="progress-bar"></div>
-        </div>
+            <p>
+                yo ‼️hi
+            </p>
 
-        <button onclick="startTimer()">▶ Start</button>
-        <button onclick="stopTimer()">⏸ Pause</button>
-        <button onclick="resetTimer()">↺ Reset</button>
+            <p class="subtitle">
+                the world is cruel, therefore i wont be.
+            </p>
 
-        <br><br>
+        </header>
 
-        <button onclick="setTimer(5)">5 m</button>
-        <button onclick="setTimer(10)">10 m</button>
-        <button onclick="setTimer(15)">15 m</button>
+
+        <!-- ===== ABOUT ME ===== -->
+
+        <section id="about">
+
+            <h2>✧ about me</h2>
+
+            <p>
+                hello! welcome to my website.
+            </p>
+
+            <p>
+                this is where i keep my creations,
+                interests, and random thoughts.
+            </p>
+
+            <p>
+                feel free to look around. ☾
+            </p>
+
+        </section>
+
+    </div>
+
+
+    <!-- ===== NAVIGATION ===== -->
+
+    <section id="navigation">
+
+        <h2>☾ explore</h2>
+
+        <a href="index.html">✧ home</a>
+
+        <a href="characters.html">☆ characters</a>
+
+        <a href="gallery.html">☾ gallery</a>
+
+        <a href="projects.html">✧ projects</a>
+
     </section>
 
-</div>
+
+    <div class="bottom-row">
+
+        <!-- ===== RANDOM THOUGHTS ===== -->
+
+        <section id="thoughts">
+
+            <h2>yap ૮꒰๑ˊᜊˋ๑꒱ა</h2>
+
+            <p id="thought-box">
+                hello there...👀
+            </p>
+
+            <button onclick="newThought()">
+                im intrigued
+            </button>
+
+        </section>
 
 
-        <div id="buddy">
+        <!-- ===== CLICKER ===== -->
 
-            <h2>pompompurin! ⭐</h2>
+        <section id="buddy">
+
+            <h2>☆ little visitor</h2>
 
             <img
                 id="buddy-img"
                 src="https://i.postimg.cc/8C7X63R8/yellow_6.png"
-                alt="Study Buddy"
-                onclick="petBuddy()">
+                alt="Clickable mascot"
+                onclick="petBuddy()"
+                tabindex="0"
+                role="button"
+                onkeydown="if(event.key === 'Enter' || event.key === ' '){event.preventDefault();petBuddy();}"
+            >
 
             <p>
-                clicks:
-                <span id="points">0</span>
+                clicks: <span id="points">0</span>
             </p>
 
-        </div>
+            <p id="buddy-message">
+                click me! ✧
+            </p>
+
+        </section>
 
     </div>
-        <p id="buddy-message">
-click me! ⭐
-</p>
 
-</section>
+</div>
 
-    <!-- Music Section -->
-        <div id="music-player">
-            <iframe 
-                width="100%" 
-                height="450" 
-                scrolling="no" 
-                frameborder="no" 
-                allow="autoplay; encrypted-media"
-                src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2317089609&color=%23000000&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true">
-            </iframe>
-        </div>
+
+<!-- ===== FLOATING MUSIC PLAYER ===== -->
+
+<div id="music-player">
+
+    <div id="music-handle">
+    </div>
+
+    <iframe
+        title="SoundCloud playlist"
+        scrolling="no"
+        allow="autoplay; encrypted-media"
+        src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2317089609&color=%23000000&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true">
+    </iframe>
+
+</div>
+
+
 <script>
+
+/* ===== CLICKER ===== */
+
 let points = 0;
 
 function petBuddy() {
+
     points++;
 
     document.getElementById("points").textContent = points;
 
-    let message = "click me! ⭐";
+    let message = "click me! ✧";
 
     if (points >= 10) {
-        message = "hi friend! 🌸";
+        message = "hi there";
     }
 
     if (points >= 25) {
-        message = "you're studying so hard! 🍓";
+        message = "dont hurt youself getting clicker happy";
     }
 
     if (points >= 50) {
-        message = "great job today! ⭐";
+        message = "have you looked outside today?";
     }
 
     if (points >= 100) {
-        message = "wow!! 100 clicks!! 💖";
+        message = "woah...";
     }
 
     if (points >= 200) {
-        message = "pompompurin is proud of you! 🧸";
+        message = "this is the last scripted message";
+    }
+    
+    if (points >= 201) {
+    	message = "most people wouldve read that last message and stopped btw..";
+    }
+    
+    if (points >= 210) {
+		message = "...";
     }
 
     document.getElementById("buddy-message").textContent = message;
 }
 
-</script>
 
-<!-- Progress Bar Script -->
-<script>
-let totalSeconds = 0;
-let secondsLeft = 0;
-let timerInterval;
+/* ===== RANDOM THOUGHTS ===== */
 
-function setTimer(minutes) {
-    totalSeconds = minutes * 60;
-    secondsLeft = totalSeconds;
-    updateProgress();
-}
+const thoughts = [
 
-function updateProgress() {
-    const percent = ((totalSeconds - secondsLeft) / totalSeconds) * 100;
-    document.getElementById("progress-bar").style.width = percent + "%";
-}
+    "research shows thinking of someone you love lessen pain",
 
-function updateTimer() {
-    secondsLeft--;
-    updateProgress();
+    "what if sharks adapted to swim backwards",
 
-    if (secondsLeft <= 0) {
-        clearInterval(timerInterval);
-    }
-}
+    "i learned to code from facebook group samples",
 
-function startTimer() {
-    clearInterval(timerInterval);
-    timerInterval = setInterval(updateTimer, 1000);
-}
+    "music is my heart",
 
-function stopTimer() {
-    clearInterval(timerInterval);
-}
+    "there's something comforting about the night",
 
-function resetTimer() {
-    clearInterval(timerInterval);
-    secondsLeft = totalSeconds;
-    updateProgress();
-}
-</script>
+    "꜀(ᐡ𓈒. .𓈒 ᐡ꜀ )੭",
+    
+    "history is quite interesting if you look at it from a specific standpoint.",
+    
+    "i hope u like my thoughts",
+    
+    "do you ever question what youd be like if you didnt meet certain people?",
 
-<!-- Music Player Drag Script -->
-<script>
-const player = document.getElementById("music-player");
-let offsetX = 0, offsetY = 0, isDragging = false;
-
-player.addEventListener("mousedown", (e) => {
-    isDragging = true;
-    offsetX = e.clientX - player.offsetLeft;
-    offsetY = e.clientY - player.offsetTop;
-    player.style.cursor = "grabbing";
-});
-
-document.addEventListener("mousemove", (e) => {
-    if (isDragging) {
-        player.style.left = (e.clientX - offsetX) + "px";
-        player.style.top = (e.clientY - offsetY) + "px";
-    }
-});
-
-document.addEventListener("mouseup", () => {
-    isDragging = false;
-    player.style.cursor = "grab";
-});
-const tips = [
-    "Take a break when your timer ends! ❤️",
-    "Drink water while studying!",
-    "Why not co-study with someone?",
-    "Take some notes on a topic you find hard!",
-    "Don't get distracted!",
-    "If you're bored, try clicking pompompurin!",
 ];
 
-function newTip() {
-    const random =
-        Math.floor(Math.random() * tips.length);
+function newThought() {
 
-    document.getElementById("tip-box").textContent =
-        tips[random];
+    const random = Math.floor(Math.random() * thoughts.length);
+
+    document.getElementById("thought-box").textContent =
+        thoughts[random];
+
 }
+
+
+/* ===== DRAGGABLE MUSIC PLAYER ===== */
+
+const player = document.getElementById("music-player");
+const handle = document.getElementById("music-handle");
+
+let dragging = false;
+let offsetX = 0;
+let offsetY = 0;
+
+handle.addEventListener("pointerdown", (e) => {
+
+    dragging = true;
+
+    const rect = player.getBoundingClientRect();
+
+    offsetX = e.clientX - rect.left;
+    offsetY = e.clientY - rect.top;
+
+    handle.setPointerCapture(e.pointerId);
+    handle.style.cursor = "grabbing";
+});
+
+handle.addEventListener("pointermove", (e) => {
+
+    if (!dragging) return;
+
+    const maxX = Math.max(0, window.innerWidth - player.offsetWidth);
+    const maxY = Math.max(0, window.innerHeight - player.offsetHeight);
+
+    const x = Math.max(0, Math.min(e.clientX - offsetX, maxX));
+    const y = Math.max(0, Math.min(e.clientY - offsetY, maxY));
+
+    player.style.left = x + "px";
+    player.style.top = y + "px";
+
+    player.style.right = "auto";
+    player.style.bottom = "auto";
+});
+
+function stopDragging() {
+    dragging = false;
+    handle.style.cursor = "grab";
+}
+
+handle.addEventListener("pointerup", stopDragging);
+handle.addEventListener("pointercancel", stopDragging);
+
 </script>
-<section id="tips">
-    <h2>study tips 🍓</h2>
-
-    <button onclick="newTip()">
-        show tip!
-    </button>
-
-    <p id="tip-box">
-        click the button!
-    </p>
-</section>
 
 </body>
 </html>
