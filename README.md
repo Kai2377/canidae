@@ -1,2 +1,1 @@
-# playdotstudy
-schoul
+# ts is fun
