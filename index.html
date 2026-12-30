@@ -28,33 +28,23 @@ body {
 }
 
 #wrapper {
-    max-width: 950px;
+    width: 100%;
+    max-width: 1300px;
     margin: 0 auto;
 }
 
 
-/* ===== GENERAL BOXES ===== */
+/* ===== UNBOXED LAYOUT ===== */
 
 section, header {
-    background: #171B29;
-    border: 1px solid #737C98;
-    border-radius: 2px;
-    padding: 25px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    padding: 20px;
     margin-bottom: 25px;
 }
-
-h1, h2 {
-    font-weight: 500;
-}
-
-h2 {
-    font-size: 22px;
-}
-
-p {
-    line-height: 1.7;
-}
-
 
 /* ===== HEADER ===== */
 
@@ -208,18 +198,20 @@ a:hover {
 }
 
 .image-box {
-    width: 160px;
-    height: 160px;
-    background: #171B29;
-    border: 1px solid #737C98;
-    padding: 8px;
+    width: 180px;
+    height: 180px;
+
+    background: transparent;
+    border: none;
+    padding: 0;
 }
 
 .image-box img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
 }
+
 
 
 /* ===== SITE UPDATES ===== */
@@ -329,7 +321,51 @@ a:hover {
     }
 
 }
+/* ===== SCATTERED SECTIONS ===== */
 
+.top-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+}
+
+.top-row header {
+    margin-top: 20px;
+}
+
+#about {
+    margin-top: 90px;
+}
+
+.bottom-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+}
+
+#thoughts {
+    margin-top: 30px;
+    margin-left: 50px;
+}
+
+#buddy {
+    margin-top: 100px;
+    margin-right: 40px;
+}
+/* ===== LARGE DECORATION ===== */
+
+.floating-decor {
+    position: absolute;
+
+    top: 475px;
+    right: 0%;
+
+    width: 250px;
+    max-width: 30vw;
+    height: auto;
+
+    z-index: 1;
+
+    pointer-events: none;
+}
 </style>
 </head>
 
@@ -449,7 +485,7 @@ a:hover {
 
             <img
                 id="buddy-img"
-                src="https://i.postimg.cc/8C7X63R8/yellow_6.png"
+                src="https://i.postimg.cc/NF55PQz1/image-(29).png"
                 alt="Clickable mascot"
                 onclick="petBuddy()"
                 tabindex="0"
@@ -461,7 +497,7 @@ a:hover {
             </p>
 
             <p id="buddy-message">
-                click me! ✧
+                じ・ܫ・じ click me
             </p>
 
         </section>
@@ -473,21 +509,20 @@ a:hover {
 
     <section id="updates">
 
-        <h2>☾ site updates</h2>
+        <h2>☆⌒ site updates</h2>
 
         <p class="update-date">
             12.29.26
         </p>
 
         <p>
-            canidae has officially begun.
-            still figuring things out...
+            just adding a few things ^ o ^
         </p>
 
         <hr>
 
         <p class="update-date">
-            more updates coming soon.
+            ♡ 𓏼 𓎢𓎟𓎡 ‿◞ ྀི
         </p>
 
     </section>
@@ -501,7 +536,7 @@ a:hover {
 
     <div id="music-handle">
 
-        <span>♫ music</span>
+        <span> 𓏼 ◜ ͡ 𓈒 music</span>
 
         <button
             id="music-toggle"
@@ -527,6 +562,10 @@ a:hover {
 
 </div>
 
+<img
+    class="floating-decor"
+    src="https://i.postimg.cc/QxjXt8bT/New-Project-(8).png"
+    alt="">
 
 <script>
 
@@ -559,7 +598,7 @@ function petBuddy() {
 
     document.getElementById("points").textContent = points;
 
-    let message = "click me! ✧";
+    let message = "じ・ܫ・じ click me";
 
     if (points >= 10) {
         message = "hi there";
@@ -613,8 +652,9 @@ const thoughts = [
 
     "i hope u like my thoughts",
 
-    "do you ever question what youd be like if you didnt meet certain people?"
-
+    "do you ever question what youd be like if you didnt meet certain people?",
+    
+    "i have a pretty amazing boyfriend"
 ];
 
 function newThought() {
