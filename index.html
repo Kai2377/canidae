@@ -29,7 +29,7 @@ body {
 
 #wrapper {
     width: 100%;
-    max-width: 1300px;
+    max-width: 1000px;
     margin: 0 auto;
 }
 
@@ -194,11 +194,11 @@ a:hover {
     flex-wrap: wrap;
     gap: 15px;
     justify-content: center;
-    margin: 30px 0;
+    margin: 15px 0;
 }
 
 .image-box {
-    width: 180px;
+    width: 140px;
     height: 180px;
 
     background: transparent;
@@ -211,7 +211,11 @@ a:hover {
     height: 100%;
     object-fit: contain;
 }
-
+.image-box:nth-child(2) {
+    transform: rotate(4deg) translateY(10px);
+    width: 150px;
+    height: 160px;
+}
 
 
 /* ===== SITE UPDATES ===== */
@@ -321,50 +325,53 @@ a:hover {
     }
 
 }
-/* ===== SCATTERED SECTIONS ===== */
+
+/* ===== COMPACT SCATTERED LAYOUT ===== */
 
 .top-row {
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
+    display: grid;
+ *  grid-template-columns: 1fr 1fr;
+*   gap: 35px;
+    align-items: sta*t;
 }
 
 .top-row header {
-    margin-top: 20px;
+    margin*top: 0;
 }
 
 #about {
-    margin-top: 90px;
+    margin-top* 30px;
 }
 
 .bottom-row {
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
+    displa*: grid;
+    grid-template-columns:*1fr 1fr;
+    gap: 35px;
+    align-*tems: start;
 }
 
 #thoughts {
-    margin-top: 30px;
-    margin-left: 50px;
+    ma*gin-top: 10px;
+    margin-left: 20*x;
 }
 
 #buddy {
-    margin-top: 100px;
-    margin-right: 40px;
+    margin-top: 45p*;
+    margin-right: 20px;
 }
-/* ===== LARGE DECORATION ===== */
+.left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
 
-.floating-decor {
-    position: absolute;
+#updates {
+    margin: 0 0 0 20px;
+    max-width: 350px;
+}
 
-    top: 475px;
-    right: 0%;
-
-    width: 250px;
-    max-width: 30vw;
-    height: auto;
-
-    z-index: 1;
-
-    pointer-events: none;
+#thoughts {
+    margin-bottom: 0;
 }
 </style>
 </head>
@@ -469,14 +476,32 @@ a:hover {
             <p id="thought-box">
                 hello there...👀
             </p>
-
             <button onclick="newThought()">
                 im intrigued
             </button>
-
         </section>
+        <!-- Your existing site updates section -->
+        <section id="updates">
 
+        <h2>☆⌒ site updates</h2>
 
+        <p class="update-date">
+            12.29.26
+        </p>
+
+        <p>
+            just adding a few things ^ o ^
+        </p>
+
+        <hr>
+
+        <p class="update-date">
+            ♡ 𓏼 𓎢𓎟𓎡 ‿◞ ྀི
+        </p>
+
+    </section>
+
+</div>
         <!-- CLICKER -->
 
         <section id="buddy">
@@ -503,31 +528,6 @@ a:hover {
         </section>
 
     </div>
-
-
-    <!-- ===== SITE UPDATES ===== -->
-
-    <section id="updates">
-
-        <h2>☆⌒ site updates</h2>
-
-        <p class="update-date">
-            12.29.26
-        </p>
-
-        <p>
-            just adding a few things ^ o ^
-        </p>
-
-        <hr>
-
-        <p class="update-date">
-            ♡ 𓏼 𓎢𓎟𓎡 ‿◞ ྀི
-        </p>
-
-    </section>
-
-</div>
 
 
 <!-- ===== FLOATING MUSIC PLAYER ===== -->
@@ -561,12 +561,6 @@ a:hover {
     </div>
 
 </div>
-
-<img
-    class="floating-decor"
-    src="https://i.postimg.cc/QxjXt8bT/New-Project-(8).png"
-    alt="">
-
 <script>
 
 /* ===== MUSIC TOGGLE ===== */
